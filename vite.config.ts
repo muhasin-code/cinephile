@@ -143,4 +143,8 @@ export default defineConfig(() => {
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
+  preview: {
+    host: true,
+    allowedHosts: ["cinephile-u6k2.onrender.com"],
+  },
 });
