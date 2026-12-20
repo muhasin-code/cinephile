@@ -1,0 +1,6 @@
+{
+  "name": "Cinephile",
+  "description": "Personal movie and series tracker across MCU, DCU, Star Wars, Hollywood, and Korean cinema backed by Google Sheets and TMDB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

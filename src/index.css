@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Matinee Mode — Soft Daylight Cinema Lobby (Optional Light Theme) */
+:root {
+  --bg: #f5f2ec;
+  --surface: #ffffff;
+  --surface-elevated: #ece7de;
+  --surface-hover: #e2dcd1;
+  --border: rgba(23, 28, 38, 0.12);
+  --border-strong: rgba(23, 28, 38, 0.24);
+  --text: #171c26;
+  --text-muted: #4c5566;
+  --text-subtle: #6f7889;
+  --accent: #b8731e;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(184, 115, 30, 0.1);
+  --ink-btn: #171c26;
+  --ink-btn-text: #f5f2ec;
+  --signal-watched: #247852;
+  --signal-download: #2c6da3;
+  --signal-warn: #b8681f;
+  --signal-danger: #be3d35;
+  --watched: #247852;
+  --hero-scrim: #f5f2ec;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* Midnight Screening Room — Default Dark Velvet & Tungsten Amber Theme */
+.dark {
+  --bg: #0e1117;
+  --surface: #151a24;
+  --surface-elevated: #1d2432;
+  --surface-hover: #252e40;
+  --border: rgba(238, 233, 223, 0.1);
+  --border-strong: rgba(238, 233, 223, 0.22);
+  --text: #eee9df;
+  --text-muted: #a1a9b8;
+  --text-subtle: #717b8d;
+  --accent: #e29e48;
+  --accent-contrast: #0e1117;
+  --accent-soft: rgba(226, 158, 72, 0.14);
+  --ink-btn: #eee9df;
+  --ink-btn-text: #0e1117;
+  --signal-watched: #5fb38a;
+  --signal-download: #6ba7d6;
+  --signal-warn: #e09348;
+  --signal-danger: #df665d;
+  --watched: #5fb38a;
+  --hero-scrim: #0e1117;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-serif-body {
+    font-family: var(--font-sans);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-condensed {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  select option {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+}
+
+/* Subtle warm 35mm projector spill inside the midnight room */
+.screening-ambient {
+  background-image: radial-gradient(
+    ellipse 65% 42% at 50% 0%,
+    rgba(226, 158, 72, 0.08),
+    transparent 70%
+  );
+}
+
+:root:not(.dark) .screening-ambient {
+  background-image: radial-gradient(
+    ellipse 65% 42% at 50% 0%,
+    rgba(184, 115, 30, 0.07),
+    transparent 70%
+  );
+}
+
+/* Smooth scroll-snap carousels with hidden scrollbars */
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-padding-left: 1.5rem;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Velvet slate skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--surface-elevated) 50%,
+    var(--surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skeleton-shimmer {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
